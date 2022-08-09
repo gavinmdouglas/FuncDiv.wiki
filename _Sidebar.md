@@ -4,4 +4,4 @@
 
 **[Package overview](https://github.com/gavinmdouglas/FuncDiv/wiki/Package-overview)**
 
-**[Example usage](https://github.com/gavinmdouglas/FuncDiv/wiki/Example-usage)**
+**[Tutorial](https://github.com/gavinmdouglas/FuncDiv/wiki/Tutorial)**
