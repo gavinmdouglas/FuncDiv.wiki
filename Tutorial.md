@@ -1,3 +1,5 @@
+**IN PROGRESS**
+
 ### Read in test files
 
 Several example files are packaged with the `FuncDiv` GitHub repo.
