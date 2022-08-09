@@ -5,5 +5,3 @@
 **[Package overview](https://github.com/gavinmdouglas/FuncDiv/wiki/Package-overview)**
 
 **[Workflows](https://github.com/gavinmdouglas/FuncDiv/wiki/Workflows)**
-
-**[Utility functions](https://github.com/gavinmdouglas/FuncDiv/wiki/Utility-functions)**
