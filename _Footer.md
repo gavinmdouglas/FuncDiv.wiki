@@ -1,0 +1,1 @@
+If you have questions or comments feel free to open a new [issue](https://github.com/gavinmdouglas/FuncDiv/issues).
