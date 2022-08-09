@@ -7,5 +7,3 @@
 **[Workflows](https://github.com/gavinmdouglas/FuncDiv/wiki/Workflows)**
 
 **[Utility functions](https://github.com/gavinmdouglas/FuncDiv/wiki/Utility-functions)**
-
-**[Frequently asked questions](https://github.com/gavinmdouglas/POMS/wiki/Frequently-Asked-Questions)**
