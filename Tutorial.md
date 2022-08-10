@@ -188,12 +188,12 @@ Currently beta diversity metrics are restricted to those available through the `
 In this example, we will compute basic Jaccard distance ('binary') and Bray-Curtis distance ('bray'), which can be done with this command:
 
 ```R
-null_out <- beta_div_contrib(metrics =c('binary', 'bray'),
-                             func_tab = func_tab,
-                             abun_tab = abun_tab,
-                             ncores = 1,
-                             write_outfiles = TRUE,
-                             outdir = '/path/to/output/directory/')
+beta_div_contrib(metrics =c('binary', 'bray'),
+                 func_tab = func_tab,
+                 abun_tab = abun_tab,
+                 ncores = 1,
+                 write_outfiles = TRUE,
+                 outdir = '/path/to/output/directory/')
 ```
 
 The above command will create a new directory with the specified name, and subdirectories for each distance metric specified. Within these folders there will be one file (named for each respective function), containing distance matrix for the taxa encoding that function between samples. Sample ids are specified by the column names, which are also the same order as the rows (which are unnamed).
