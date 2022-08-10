@@ -186,7 +186,7 @@ Currently beta diversity metrics are restricted to those available through the `
 In this example, we will compute basic Jaccard distance ('binary') and Bray-Curtis distance ('bray'), which can be done with this command:
 
 ```R
-beta_div_contrib(metrics =c('binary', 'bray'),
+beta_div_contrib(metrics = c('binary', 'bray'),
                  func_tab = func_tab,
                  abun_tab = abun_tab,
                  ncores = 1,
