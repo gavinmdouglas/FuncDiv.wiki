@@ -194,4 +194,4 @@ beta_div_contrib(metrics = c('binary', 'bray'),
                  outdir = '/path/to/output/directory/')
 ```
 
-The above command will create a new directory with the specified name, and subdirectories for each distance metric specified. Within these folders there will be one file (named for each respective function), containing distance matrix for the taxa encoding that function between samples. Sample ids are specified by the column names, which are also the same order as the rows (which are unnamed).
+The above command will create a new directory with the specified name, and subdirectories for each distance metric specified. Within these folders there will be one tab-delimited file (named for each respective function), containing distance matrix for the taxa encoding that function between samples. Sample ids are specified by the column names, which are also the same order as the rows (which are unnamed).
