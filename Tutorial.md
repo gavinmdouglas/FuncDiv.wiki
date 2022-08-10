@@ -1,7 +1,7 @@
 This tutorial will highlight the key `FuncDiv` functions. Make sure you [install the R package](https://github.com/gavinmdouglas/FuncDiv/wiki/Installation), if you have not already.
 
 
-### Read in test files
+#### Read in test files
 
 This tutorial will focus on several example files that are included in the `FuncDiv` GitHub repo.
 
