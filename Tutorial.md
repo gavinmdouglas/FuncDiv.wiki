@@ -1,5 +1,3 @@
-# FuncDiv Tutorial
-
 This tutorial will highlight the key `FuncDiv` functions. Make sure you [install the R package](https://github.com/gavinmdouglas/FuncDiv/wiki/Installation), if you have not already.
 
 
