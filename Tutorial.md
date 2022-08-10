@@ -181,6 +181,19 @@ alpha_out_scaled <- lapply(alpha_out,
 
 ### Compute contributional beta diversity
 
+Beta diversity metrics restricted to the subsets of taxa encoding a particular function per sample can also be computed with `FuncDiv`. This will result in an inter-sample distance/divergence matrix for every function. This can be a little unwieldy, but can be useful in certain circumstances. In many cases it would be inefficient to return all these matrices within a single list. This can still be done (if `return_objects = TRUE`), but generally it is better to write the distance matrices directly to the disk as they are made (which is done by setting `write_outfiles = TRUE` below). This approach greatly reduces the memory burden and the output files can be found in plain-text format in specified output directory (`outdir` below).
 
+Currently beta diversity metrics are restricted to those available through the `parallelDist` R package. You can see the metric types by typing `?parallelDist::parDist`.
 
+In this example, we will compute basic Jaccard distance ('binary') and Bray-Curtis distance ('bray'), which can be done with this command:
 
+```R
+beta_out <- beta_div_contrib(metrics =c('binary', 'bray'),
+                             func_tab = func_tab,
+                             abun_tab = abun_tab,
+                             ncores = 1,
+                             write_outfiles = TRUE,
+                             outdir = '/path/to/output/directory/')
+```
+
+The above command will create a new directory with the specified name, and subdirectories for each distance metric specified. Within these folders there will be one file (named for each respective function), containing distance matrix for the taxa encoding that function between samples. Sample ids are specified by the column names, which are also the same order as the rows (which are unnamed).
