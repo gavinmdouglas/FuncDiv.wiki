@@ -169,7 +169,7 @@ colMeans(alpha_out$richness)
 ...
 ```
 
-So for subsequent analyses it is important to correct for variation in total diversity in some way. Mean-centreing and scaling by the standard deviation by sample is one solution:
+So for subsequent analyses it is important to correct for variation in total diversity in some way. Mean-centring and scaling by the standard deviation by sample is one solution:
 
 ```R
 alpha_out_scaled <- lapply(alpha_out,
