@@ -56,6 +56,19 @@ func_tab[1:5, 1:5]
 # K01474                 0          0               0         0                 0
 ```
 
+And the first few lines of `contrib_tab`:
+```R
+head(contrib_tab)
+
+#       samp   func               tax tax_func_copy_number tax_abun
+# SRR3546780 K04749     GCF_000010185                    1    14.89
+# SRR3498907 K04749        21673_4_91                    1     1.97
+# SRR3498907 K04749 SRR2155554_bin.21                    1     6.98
+# SRR3498907 K04749 SRR5056999_bin.11                    1     9.06
+# SRR3546779 K04749     GCF_000010185                    1    23.74
+# SRR3546776 K04749     GCF_000010185                    1    16.97
+```
+
 
 ### Compute contributional alpha diversity
 
@@ -85,6 +98,88 @@ FuncDiv_alpha_metrics$richness
 #     length(which(x > 0))
 # }
 ```
+
+You can compute contributional alpha diversity with this command (with the `func_tab` and `abun_tab` objects as input):
+
+```R
+alpha_out <- alpha_div_contrib(metrics = metrics,
+                               func_tab = func_tab,
+                               abun_tab = abun_tab,
+                               in_tree = in_tree,
+                               ncores = 1,
+                               replace_NA = FALSE)
+```
+
+*Note: setting `replace_NA = TRUE` would replace all NA values with 0. This makes post-analyses easier, but would be misleading as generally NA values (for evenness for instance) occur when there are no contributing taxa present and so 0 is not actually correct.*
+
+Alternatively, if you have a data in contributional format you can run the same command with slightly different inputs (see below). Note that the `contrib_tab` is specified instead of the multiple two tables. Also, the column names for each data type need to be specified. The output should be identical regardless of which approach is used.
+
+```R
+alpha_out <- alpha_div_contrib(metrics = metrics,
+                               contrib_tab = contrib_tab,
+                               in_tree = in_tree,
+                               ncores = 1,
+                               replace_NA = FALSE,
+                               samp_colname = "samp",
+                               func_colname = "func",
+                               taxon_colname = "tax",
+                               abun_colname = "tax_abun")
+```
+
+`alpha_out` is a list containing each respective table of contributional alpha diversity values. Each element is named by metric:
+
+```R
+names(alpha_out)
+
+# [1] "faiths_pd"               "richness"                "shannon_index"           "berger_parker_dominance"
+# [5] "ENS_pie"                 "heips_evenness"          "pielous_evenness"        "gini_simpson_index"     
+# [9] "simpsons_evenness"       "inverse_simpson_index"  
+```
+
+Each table is contains the values for each function / sample combination. For example, here is a subset of the richness output table.
+
+```R
+alpha_out$richness[1:5, 1:20]
+
+#        ERR1190790 ERR1190797 ERR1190798 ERR1190800 ERR1190806 ERR1190809 ERR1190812 ERR1190814 ERR1190815 ERR1190816
+# K00228          0          0          0          0          0          0          0          0          0          0
+# K00231          0          0          0          0          0          1          0          0          0          0
+# K00247          0          0          0          0          0          0          0          0          0          0
+# K01474          0          0          0          0          0          0          0          0          0          0
+# K01591          8         26         15         33         17         35         25         19         16         16
+#        ERR1190823 ERR1190828 ERR1190875 ERR1190881 ERR1190885 ERR1190886 ERR1190892 ERR1190895 ERR1190899 ERR1190900
+# K00228          0          0          1          0          0          0          0          0          0          0
+# K00231          1          0          0          0          0          0          1          1          1          1
+# K00247          0          0          1          0          1          0          0          0          0          0
+# K01474          0          0          0          0          0          0          0          0          0          0
+# K01591         37         10         34         16         32         29         29         29         41         27
+```
+
+Note that in this example that the samples in the input taxa abundance were not rarified or otherwise controlled for differential depth between samples.
+
+This means that there are major differences biases between samples, that could be technical variation. For instance, for richness:
+
+```R
+colMeans(alpha_out$richness)
+
+# ERR1190790 ERR1190797 ERR1190798 ERR1190800 ERR1190806 ERR1190809 ERR1190812 ERR1190814 ERR1190815 ERR1190816 ERR1190823 ERR1190828 
+#       2.04       5.74       3.74       7.32       4.06       7.46       5.66       4.28       3.72       3.74       7.86       2.66 
+# ERR1190875 ERR1190881 ERR1190885 ERR1190886 ERR1190892 ERR1190895 ERR1190899 ERR1190900 ERR1190901 ERR1190905 ERR1190911 ERR1190912 
+#       7.66       3.32       6.74       6.46       6.64       6.16       8.92       6.26       5.80       3.12       6.90       7.40 
+...
+```
+
+So for subsequent analyses it is important to correct for variation in total diversity in some way. Mean-centreing and scaling by the standard deviation by sample is one solution:
+
+```R
+alpha_out_scaled <- lapply(alpha_out,
+                           function(X) { data.frame(scale(x = X,
+                                                          center = TRUE,
+                                                          scale = TRUE)) })
+```
+
+
+### Compute contributional beta diversity
 
 
 
