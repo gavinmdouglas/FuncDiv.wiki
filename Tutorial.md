@@ -79,6 +79,11 @@ The list contains functions for computing each metric - you can see the function
 
 ```R
 FuncDiv_alpha_metrics$richness
+
+# function (x) 
+# {
+#     length(which(x > 0))
+# }
 ```
 
 
