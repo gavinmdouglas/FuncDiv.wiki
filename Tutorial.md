@@ -86,6 +86,7 @@ FuncDiv_alpha_metrics$richness
 # }
 ```
 
+Richness is the simplest type of alpha diversity (sometimes referred to as 'observed OTUs' or 'observed taxa', depending on the data type), as it is simply the number of different categories present.
 
 
 
