@@ -134,7 +134,7 @@ names(alpha_out)
 # [9] "simpsons_evenness"       "inverse_simpson_index"  
 ```
 
-Each table is contains the values for each function / sample combination. For example, here is a subset of the richness output table.
+Each table contains the values for each function and sample combination. For example, here is a subset of the richness output table.
 
 ```R
 alpha_out$richness[1:5, 1:20]
