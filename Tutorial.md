@@ -110,7 +110,7 @@ alpha_out <- alpha_div_contrib(metrics = metrics,
 
 *Note: setting `replace_NA = TRUE` would replace all NA values with 0. This makes post-analyses easier, but would be misleading as generally NA values (for evenness for instance) occur when there are no contributing taxa present and so 0 is not actually correct.*
 
-Alternatively, if you have a data in contributional format you can run the same command with slightly different inputs (see below). Note that the `contrib_tab` is specified instead of the multiple two tables. Also, the column names for each data type need to be specified. The output should be identical regardless of which approach is used.
+Alternatively, if you have a data in contributional format you can run the same command with slightly different inputs (see below). Note that the `contrib_tab` is specified instead of the two tables. Also, the column names for each data type need to be specified. The output should be identical regardless of which approach is used.
 
 ```R
 alpha_out <- alpha_div_contrib(metrics = metrics,
