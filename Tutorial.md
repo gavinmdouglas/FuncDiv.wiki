@@ -174,7 +174,7 @@ alpha_out_scaled <- lapply(alpha_out,
                                                           scale = TRUE)) })
 ```
 
-There are many ways these data could be analyzed. One possible analysis would be to make a heatmap of the data, which is very easy to do with the [`ComplexHeatmap` package](https://jokergoo.github.io/ComplexHeatmap-reference/book/). See below for a minimal example, displaying the transformed observed richness per function and sample combination. 
+There are many ways these data could be analyzed. One possible analysis would be to make a heatmap of the data, which is easy to do with the [`ComplexHeatmap` package](https://jokergoo.github.io/ComplexHeatmap-reference/book/). See below for a minimal example, displaying the transformed observed richness per function and sample combination. 
 
 ```R
 library(ComplexHeatmap)
