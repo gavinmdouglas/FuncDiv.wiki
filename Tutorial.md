@@ -153,9 +153,7 @@ alpha_out$richness[1:5, 1:20]
 # K01591         37         10         34         16         32         29         29         29         41         27
 ```
 
-Note that in this example that the samples in the input taxa abundance were not rarified or otherwise controlled for differential depth between samples.
-
-This means that there are major differences biases between samples, that could be technical variation. For instance, for richness:
+Note that in this example the samples in the input taxa abundance were not rarified or otherwise controlled for differential depth between samples. This means that there are major differences in contributional diversity metrics between samples, which could reflect technical variation. For instance, the mean contributional richness values per sample vary substantially:
 
 ```R
 colMeans(alpha_out$richness)
@@ -167,7 +165,7 @@ colMeans(alpha_out$richness)
 ...
 ```
 
-So for subsequent analyses it is important to correct for variation in total diversity in some way. Mean-centring and scaling by the standard deviation by sample is one solution:
+So, for subsequent analyses it would be important to correct for variation in total diversity. Mean-centring and scaling by the standard deviation by sample is one possible solution:
 
 ```R
 alpha_out_scaled <- lapply(alpha_out,
@@ -194,4 +192,4 @@ beta_div_contrib(metrics = c('binary', 'bray'),
                  outdir = '/path/to/output/directory/')
 ```
 
-The above command will create a new directory with the specified name, and subdirectories for each distance metric specified. Within these folders there will be one tab-delimited file (named for each respective function), containing distance matrix for the taxa encoding that function between samples. Sample ids are specified by the column names, which are also the same order as the rows (which are unnamed).
+The above command will create a new directory with the specified name, and subdirectories for each distance metric specified. Within these folders there will be one tab-delimited file (named for each respective function), containing the distance matrix for the taxa encoding that function between samples. Sample ids are specified by the column names, which are also the same order as the rows (which are unnamed).
