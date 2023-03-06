@@ -181,6 +181,7 @@ library(ComplexHeatmap)
 Heatmap(as.matrix(alpha_out_scaled$richness))
 ```
 
+<img width="1466" alt="Screenshot 2023-03-06 at 4 57 12 PM" src="https://user-images.githubusercontent.com/12489683/223253087-1db445a6-8d0b-417b-8984-f1073840b97f.png">
 
 ### Compute contributional beta diversity
 
